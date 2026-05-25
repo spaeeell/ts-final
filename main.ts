@@ -1,36 +1,32 @@
-import { Unit } from "./Unit";
-import { UnitFactory } from "./UnitFactory";
-import { FireFactory, FrostFactory, PoisonFactory } from "./ConcreteFactories";
+import { UnitFactory } from './factories/UnitFactory';
+import { FireFactory } from './factories/FireFactory';
+import { FrostFactory } from './factories/FrostFactory';
+import { PoisonFactory } from './factories/PoisonFactory';
+import { Unit } from './units/Unit';
 
-function bootstrap() {
-    const units: Unit[] = [];
+function main(): void {
     const factories: UnitFactory[] = [
         new FireFactory(),
         new FrostFactory(),
         new PoisonFactory()
     ];
 
+    const unitTypes = ['warrior', 'wizard', 'archer'];
+    
+    console.log("Список 10 случайных человечков\n");
+
     for (let i = 0; i < 10; i++) {
-        // Выбираем случайную фабрику
         const factory = factories[Math.floor(Math.random() * factories.length)];
         
-        // Выбираем случайный метод создания юнита
-        const unitTypeIndex = Math.floor(Math.random() * 3);
+        const type = unitTypes[Math.floor(Math.random() * unitTypes.length)];
+
         let unit: Unit;
+        if (type === 'warrior') unit = factory.createWarrior();
+        else if (type === 'wizard') unit = factory.createWizard();
+        else unit = factory.createArcher();
 
-        switch (unitTypeIndex) {
-            case 0: unit = factory.createWarrior(); break;
-            case 1: unit = factory.createWizard(); break;
-            default: unit = factory.createArcher(); break;
-        }
-
-        units.push(unit);
+        console.log(`Человечек номер ${i + 1}: ${unit.getDescription()}`);
     }
-
-    console.log("--- Список сгенерированных юнитов ---");
-    units.forEach(unit => {
-        console.log(unit.getDescription());
-    });
 }
 
-bootstrap();
+main();
